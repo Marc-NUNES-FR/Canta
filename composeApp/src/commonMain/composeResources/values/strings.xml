@@ -202,4 +202,21 @@
     <string
         name="device_busy_linux"
     >The device is busy: another program on this computer has claimed it. On Linux this is often ModemManager, an adb server, or a file-transfer (MTP) monitor. Stop them (e.g. sudo systemctl stop ModemManager), unplug the phone and plug it back in, then pick it again.</string>
+
+    <string name="export_apps">Export apps</string>
+    <string name="export_scope">Export</string>
+    <string name="export_scope_selected">Selected apps</string>
+    <string name="export_scope_current">Current list (search and filter)</string>
+    <string name="export_scope_all">All apps</string>
+    <string name="export_scope_installed">Installed apps</string>
+    <string name="export_scope_uninstalled">Uninstalled apps</string>
+    <string name="export_badge">Badge</string>
+    <string name="export_badge_all">All badges</string>
+    <string name="export_badge_unclassified">Unclassified (no badge)</string>
+    <string name="export_no_apps">No apps match this export.</string>
+    <string name="export_count">%1$d app(s) will be exported.</string>
+    <string name="export_copied">Export copied to clipboard</string>
+    <string name="copy">Copy</string>
+    <string name="status_installed">installed</string>
+    <string name="status_uninstalled">uninstalled</string>
 </resources>

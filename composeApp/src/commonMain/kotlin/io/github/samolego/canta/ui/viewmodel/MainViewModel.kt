@@ -29,6 +29,7 @@ sealed interface MainDialog {
     data class OperationIncomplete(val succeeded: Int, val unconfirmedPackages: List<String>, val isReinstall: Boolean) : MainDialog
     data object ShizukuSetup : MainDialog
     data object ExplainBadges : MainDialog
+    data object ExportApps : MainDialog
     data class DeviceChooser(val devices: List<CantaDevice> = emptyList(), val isLoading: Boolean = false) : MainDialog
 }
 
@@ -65,6 +66,10 @@ class MainViewModel(
 
     fun showBadgesExplanation() {
         dialog = MainDialog.ExplainBadges
+    }
+
+    fun showExportApps() {
+        dialog = MainDialog.ExportApps
     }
 
     /** The FAB: uninstall ([AppsType.INSTALLED]) or reinstall the selected apps. */

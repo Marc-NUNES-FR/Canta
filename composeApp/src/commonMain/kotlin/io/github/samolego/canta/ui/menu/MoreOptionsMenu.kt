@@ -10,6 +10,7 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.samolego.canta.generated.resources.Res
 import io.github.samolego.canta.generated.resources.badge_info
+import io.github.samolego.canta.generated.resources.export_apps
 import io.github.samolego.canta.generated.resources.logs
 import io.github.samolego.canta.generated.resources.presets
 import io.github.samolego.canta.generated.resources.settings
@@ -19,6 +20,7 @@ import io.github.samolego.canta.ui.navigation.Screen
 fun MoreOptionsMenu(
         showMenu: Boolean,
         showBadgeInfoDialog: () -> Unit,
+        onExportApps: () -> Unit,
         navigateToPage: (route: String) -> Unit,
         onDismiss: () -> Unit,
 ) {
@@ -33,6 +35,15 @@ fun MoreOptionsMenu(
                 text = { Text(stringResource(Res.string.badge_info)) },
                 onClick = {
                     showBadgeInfoDialog()
+                    onDismiss()
+                }
+        )
+
+        // Export apps as text
+        DropdownMenuItem(
+                text = { Text(stringResource(Res.string.export_apps)) },
+                onClick = {
+                    onExportApps()
                     onDismiss()
                 }
         )

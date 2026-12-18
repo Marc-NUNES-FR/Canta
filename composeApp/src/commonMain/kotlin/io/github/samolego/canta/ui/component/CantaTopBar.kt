@@ -50,6 +50,7 @@ import io.github.samolego.canta.ui.viewmodel.AppListViewModel
 @Composable
 fun CantaTopBar(
         openBadgesInfoDialog: () -> Unit,
+        openExportAppsDialog: () -> Unit,
         navigateToPage: (route: String) -> Unit,
         appListViewModel: AppListViewModel,
 ) {
@@ -145,6 +146,7 @@ fun CantaTopBar(
                 MoreOptionsMenu(
                         showMenu = showMoreOptionsMenu,
                         showBadgeInfoDialog = openBadgesInfoDialog,
+                        onExportApps = openExportAppsDialog,
                         navigateToPage = navigateToPage,
                         onDismiss = { showMoreOptionsMenu = false },
                 )
