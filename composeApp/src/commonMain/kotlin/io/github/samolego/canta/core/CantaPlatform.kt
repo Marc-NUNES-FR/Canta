@@ -30,4 +30,13 @@ interface CantaPlatform {
 
     fun copyToClipboard(text: String)
     fun readClipboard(): String?
+
+    /**
+     * Share plain text (e.g. an export) through the platform's share sheet,
+     * using [fileName] as the suggested name. Platforms without a share
+     * sheet copy the text to the clipboard instead.
+     */
+    fun shareText(fileName: String, text: String) {
+        copyToClipboard(text)
+    }
 }

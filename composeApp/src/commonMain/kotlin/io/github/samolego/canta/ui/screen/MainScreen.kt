@@ -44,6 +44,7 @@ import io.github.samolego.canta.ui.component.AppList
 import io.github.samolego.canta.ui.component.CantaTopBar
 import io.github.samolego.canta.ui.component.fab.PresetEditFAB
 import io.github.samolego.canta.ui.dialog.DeviceChooserDialog
+import io.github.samolego.canta.ui.dialog.ExportAppsDialog
 import io.github.samolego.canta.ui.dialog.ExplainBadgesDialog
 import io.github.samolego.canta.ui.dialog.NoWarrantyDialog
 import io.github.samolego.canta.ui.dialog.OperationIncompleteDialog
@@ -91,6 +92,7 @@ fun MainScreen(
         topBar = {
             CantaTopBar(
                 openBadgesInfoDialog = mainViewModel::showBadgesExplanation,
+                openExportAppsDialog = mainViewModel::showExportApps,
                 navigateToPage = navigateToPage,
                 appListViewModel = appListViewModel,
             )
@@ -129,7 +131,7 @@ fun MainScreen(
         }
     }
 
-    MainDialogs(handler, platform, mainViewModel, settingsViewModel, closeApp)
+    MainDialogs(handler, platform, mainViewModel, appListViewModel, settingsViewModel, closeApp)
 }
 
 @Composable
@@ -191,6 +193,7 @@ private fun MainDialogs(
     handler: CantaHandler,
     platform: CantaPlatform,
     mainViewModel: MainViewModel,
+    appListViewModel: AppListViewModel,
     settingsViewModel: SettingsViewModel,
     closeApp: () -> Unit,
 ) {
@@ -226,6 +229,11 @@ private fun MainDialogs(
             platform = platform,
         )
         MainDialog.ExplainBadges -> ExplainBadgesDialog(onDismissRequest = mainViewModel::dismissDialog)
+        MainDialog.ExportApps -> ExportAppsDialog(
+            appListModel = appListViewModel,
+            platform = platform,
+            onDismissRequest = mainViewModel::dismissDialog,
+        )
         is MainDialog.DeviceChooser -> DeviceChooserDialog(
             devices = dialog.devices,
             isLoading = dialog.isLoading,
